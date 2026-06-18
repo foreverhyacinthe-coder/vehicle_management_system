@@ -10,14 +10,15 @@
 document.addEventListener('DOMContentLoaded', function() {
     var toggle = document.getElementById('sidebarToggle');
     var sidebar = document.getElementById('sidebar');
-    if (toggle && sidebar) {
+    var overlay = document.getElementById('sidebarOverlay');
+    if (toggle && sidebar && overlay) {
         toggle.addEventListener('click', function() {
             sidebar.classList.toggle('open');
+            overlay.classList.toggle('open');
         });
-        sidebar.addEventListener('click', function(e) {
-            if (e.target === sidebar) {
-                sidebar.classList.remove('open');
-            }
+        overlay.addEventListener('click', function() {
+            sidebar.classList.remove('open');
+            overlay.classList.remove('open');
         });
     }
 });
