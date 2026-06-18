@@ -516,8 +516,7 @@ h3 {
     border-radius: 16px;
     box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3);
     overflow: hidden;
-    width: 100%;
-    max-width: 440px;
+    width: min(96vw, 440px);
     position: relative;
     z-index: 1;
 }
@@ -543,6 +542,89 @@ h3 {
 .auth-card .card-header div {
     font-weight: 600;
     font-size: 1.05rem;
+}
+
+.auth-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 1.25rem;
+    position: relative;
+    z-index: 1;
+    opacity: 0.9;
+    text-align: center;
+}
+
+.auth-brand svg {
+    opacity: 0.9;
+}
+
+@media (max-width: 575px) {
+    .auth-card {
+        border-radius: 12px;
+    }
+
+    .auth-card .card-header {
+        padding: 1.25rem 1rem;
+        font-size: 1rem;
+    }
+
+    .auth-card .card-body {
+        padding: 1.25rem;
+    }
+
+    .auth-brand {
+        font-size: 1rem;
+        margin-bottom: 1rem;
+    }
+
+    .auth-brand svg {
+        width: 28px !important;
+        height: 28px !important;
+    }
+}
+
+/* Stat card responsive */
+@media (max-width: 575px) {
+    .stat-card .stat-number {
+        font-size: 1.5rem;
+    }
+
+    .stat-card .stat-icon {
+        width: 40px;
+        height: 40px;
+    }
+
+    .stat-card .stat-bg-icon {
+        font-size: 3rem;
+        right: -4px;
+        bottom: -6px;
+    }
+}
+
+/* Removing potential font-size regressions on small devices */
+@media (max-width: 575px) {
+    .page-title {
+        font-size: 1.25rem;
+    }
+
+    .page-subtitle {
+        font-size: 0.8rem;
+    }
+}
+
+/* Responsive search form */
+@media (max-width: 991px) {
+    .d-flex.gap-2 form[method="GET"] {
+        width: 100%;
+        margin-top: 0.75rem;
+    }
 }
 
 .auth-card .card-body {
@@ -634,13 +716,6 @@ footer {
     padding: 1rem 0;
     color: #718096;
     font-size: 0.85rem;
-    margin-left: var(--sidebar-width);
-}
-
-@media (max-width: 991px) {
-    footer {
-        margin-left: 0;
-    }
 }
 
 /* EMPTY STATE */
